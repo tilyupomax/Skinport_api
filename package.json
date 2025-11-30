@@ -1,0 +1,57 @@
+{
+  "name": "dataluna",
+  "version": "1.0.0",
+  "description": "Fastify service with Skinport pricing and product purchases",
+  "type": "commonjs",
+  "main": "dist/server.js",
+  "scripts": {
+    "dev": "tsx watch src/server.ts",
+    "build": "tsc --project tsconfig.json",
+    "start": "node dist/server.js",
+    "lint": "npm run lint:eslint && npm run lint:types",
+    "lint:eslint": "eslint .",
+    "lint:types": "tsc --noEmit",
+    "test": "vitest run",
+    "test:logic": "npm run lint && npm run test",
+    "logic:check": "tsx src/scripts/logic-check.ts",
+    "test:watch": "vitest",
+    "db:setup": "tsx src/scripts/db-setup.ts"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "engines": {
+    "node": ">=20.10.0"
+  },
+  "dependencies": {
+    "@fastify/awilix": "^8.1.0",
+    "@fastify/compress": "^8.3.0",
+    "@fastify/cors": "^11.1.0",
+    "@fastify/helmet": "^13.0.2",
+    "@fastify/rate-limit": "^10.3.0",
+    "@fastify/sensible": "^6.0.3",
+    "@fastify/under-pressure": "^9.0.3",
+    "awilix": "^12.0.5",
+    "dotenv": "^17.2.3",
+    "fastify": "^5.6.2",
+    "fastify-plugin": "^5.1.0",
+    "fastify-type-provider-zod": "^6.1.0",
+    "postgres": "^3.4.7",
+    "redis": "^5.10.0",
+    "undici": "^7.16.0",
+    "zod": "^4.1.13"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.11.1",
+    "@types/node": "^24.10.1",
+    "eslint": "^9.11.1",
+    "eslint-plugin-n": "^17.13.1",
+    "eslint-plugin-promise": "^7.2.1",
+    "eslint-plugin-security": "^3.0.1",
+    "globals": "^15.12.0",
+    "tsx": "^4.20.6",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.13.0",
+    "vitest": "^4.0.14"
+  }
+}
